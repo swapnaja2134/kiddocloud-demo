@@ -6,15 +6,15 @@ export default function Categories({ activeCategory, onSelectCategory }) {
       id: "Daily Wear",
       title: "Daily Wear",
       sub: "Shirts, shorts & joggers",
-      img: "https://images.unsplash.com/photo-1519238263530-99bdd11df2ea?auto=format&fit=crop&w=600&q=80",
+      img: "https://images.unsplash.com/photo-1503919545889-aef636e10ad4?auto=format&fit=crop&w=600&q=80",
       alt: "Daily wear cotton shirts and shorts",
     },
     {
       id: "Party & Ethnic",
       title: "Party & Ethnic",
       sub: "Frocks & festive kurtas",
-      img: "https://images.unsplash.com/photo-1622290291468-a28f7a7dc6a8?auto=format&fit=crop&w=600&q=80",
-      alt: "Party and festive ethnic wear",
+      img: "https://images.unsplash.com/photo-1617127365659-c47fa864d8bc?auto=format&fit=crop&w=600&q=80",
+      alt: "Party and festive Indian ethnic wear",
     },
     {
       id: "Night Suits",
@@ -33,7 +33,7 @@ export default function Categories({ activeCategory, onSelectCategory }) {
   ];
 
   return (
-    <section id="categories" className="max-w-6xl mx-auto px-4 sm:px-6 pt-8 pb-4">
+    <section id="categories" className="max-w-6xl mx-auto px-4 sm:px-6 pt-6 pb-4">
       <div className="flex items-center justify-between mb-4">
         <h2 className="font-display text-2xl sm:text-3xl font-bold text-inkDark">
           Shop by Category
@@ -48,17 +48,17 @@ export default function Categories({ activeCategory, onSelectCategory }) {
         )}
       </div>
 
-      <div className="grid grid-cols-2 lg:grid-cols-4 gap-3.5">
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
         {categories.map((cat) => {
           const isSelected = activeCategory === cat.id;
           return (
             <button
               key={cat.id}
               onClick={() => onSelectCategory(isSelected ? "All" : cat.id)}
-              className={`text-left group flex items-center gap-3 p-2.5 rounded-xl border-2 transition ${
+              className={`text-left group flex items-center gap-3 p-2.5 rounded-xl border transition ${
                 isSelected
-                  ? "bg-sandBand border-inkDark shadow-[3px_3px_0px_#1C1917]"
-                  : "bg-white hover:bg-stone-50 border-stone-200 hover:border-inkDark"
+                  ? "bg-sandBand border-coralBrand ring-2 ring-coralBrand/20"
+                  : "bg-white hover:bg-stone-50 border-stone-200 hover:border-coralBrand"
               }`}
             >
               <img

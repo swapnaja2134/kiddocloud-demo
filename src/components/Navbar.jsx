@@ -1,3 +1,4 @@
+import { useState, useEffect } from "react";
 import { Search, Heart, ShoppingBag, MessageCircle, Ruler } from "lucide-react";
 import { WHATSAPP_NUMBER } from "../data/products";
 
@@ -11,29 +12,44 @@ export default function Navbar({
   onOpenCart,
   onOpenSizeGuide,
 }) {
+  const [scrolled, setScrolled] = useState(false);
+
+  useEffect(() => {
+    const handleScroll = () => setScrolled(window.scrollY > 36);
+    window.addEventListener("scroll", handleScroll, { passive: true });
+    return () => window.removeEventListener("scroll", handleScroll);
+  }, []);
+
   const generalWaUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(
     "Hi KiddoCloud Pune! I'd like help choosing an outfit for my child."
   )}`;
 
   return (
     <>
-      {/* Clean Announcement Strip (No Emojis) */}
-      <div className="bg-tealAccent text-white text-xs py-2 px-4 text-center font-semibold tracking-wide">
-        Pune’s Soft Cotton Kidswear • Cash on Delivery Available • Free Shipping on ₹999 and above
+      <div className="bg-tealAccent text-white text-[11px] sm:text-xs py-1.5 px-3 text-center font-semibold tracking-wide">
+        Pune’s Soft Cotton Kidswear • Cash on Delivery • Free Shipping on ₹999 and above
       </div>
 
-      <header className="sticky top-0 z-40 bg-creamBg/95 backdrop-blur-sm border-b-2 border-stone-200">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
-          {/* Custom Hand-Crafted Cloud & Kite SVG Logo */}
-          <a href="#" className="flex items-center gap-2.5 group shrink-0">
+      <header
+        className={`sticky top-0 z-40 bg-creamBg/95 backdrop-blur-sm border-b border-stone-200 transition-all duration-200 ${
+          scrolled ? "shadow-sm" : ""
+        }`}
+      >
+        <div
+          className={`max-w-6xl mx-auto px-4 sm:px-6 flex items-center justify-between gap-2 transition-all duration-200 ${
+            scrolled ? "h-12" : "h-16"
+          }`}
+        >
+          {/* Custom Cloud & Kite Logo */}
+          <a href="#" className="flex items-center gap-2 group shrink-0">
             <svg
-              width="38"
-              height="38"
+              width={scrolled ? "30" : "36"}
+              height={scrolled ? "30" : "36"}
               viewBox="0 0 40 40"
               fill="none"
               xmlns="http://www.w3.org/2000/svg"
               aria-hidden="true"
-              className="group-hover:-rotate-3 transition"
+              className="transition-all duration-200"
             >
               <rect width="40" height="40" rx="10" fill="#E85D4A" />
               <path
@@ -43,12 +59,18 @@ export default function Navbar({
               <path d="M21 15L24 19L21 23L18 19L21 15Z" fill="#F59E0B" />
             </svg>
             <div>
-              <span className="font-display text-xl font-bold tracking-tight text-inkDark block leading-none">
+              <span
+                className={`font-display font-bold tracking-tight text-inkDark block leading-none transition-all ${
+                  scrolled ? "text-lg" : "text-xl"
+                }`}
+              >
                 Kiddo<span className="text-coralBrand">Cloud</span>
               </span>
-              <span className="text-[10px] font-bold text-tealAccent tracking-wide">
-                Pune’s soft cotton kidswear
-              </span>
+              {!scrolled && (
+                <span className="text-[10px] font-bold text-tealAccent tracking-wide block mt-0.5">
+                  Pune’s soft cotton kidswear
+                </span>
+              )}
             </div>
           </a>
 
@@ -64,7 +86,7 @@ export default function Navbar({
 
           {/* Actions */}
           <div className="flex items-center gap-2">
-            <div className="hidden lg:flex items-center bg-white border-2 border-stone-200 rounded-lg px-2.5 py-1.5 w-44 focus-within:border-coralBrand transition">
+            <div className="hidden lg:flex items-center bg-white border border-stone-300 rounded-lg px-2.5 py-1 w-44 focus-within:border-coralBrand transition">
               <Search className="w-3.5 h-3.5 text-stone-400 mr-1.5" aria-hidden="true" />
               <input
                 type="text"
@@ -80,8 +102,9 @@ export default function Navbar({
               href={generalWaUrl}
               target="_blank"
               rel="noreferrer"
+              title="Order on WhatsApp"
               aria-label="Order on WhatsApp"
-              className="hidden sm:inline-flex items-center gap-1.5 bg-whatsappGreen hover:bg-green-700 text-white px-3 py-2 rounded-lg text-xs font-extrabold transition"
+              className="hidden sm:inline-flex items-center gap-1.5 bg-whatsappGreen hover:bg-green-700 text-white px-3 py-1.5 rounded-lg text-xs font-extrabold transition"
             >
               <MessageCircle className="w-3.5 h-3.5" aria-hidden="true" />
               <span>WhatsApp</span>
@@ -89,11 +112,12 @@ export default function Navbar({
 
             <button
               onClick={onToggleWishlistFilter}
+              title={wishlistOnly ? "Show all products" : "Saved Wishlist"}
               aria-label={wishlistOnly ? "Show all products" : `View saved wishlist (${wishlistCount} items)`}
-              className={`relative p-2 rounded-lg border-2 transition ${
+              className={`relative p-1.5 rounded-lg border transition ${
                 wishlistOnly
                   ? "bg-coralBrand text-white border-coralBrand"
-                  : "bg-white hover:bg-stone-100 border-stone-200 text-inkDark"
+                  : "bg-white hover:bg-stone-100 border-stone-300 text-inkDark"
               }`}
             >
               <Heart className="w-4 h-4" aria-hidden="true" />
@@ -107,7 +131,7 @@ export default function Navbar({
             <button
               onClick={onOpenCart}
               aria-label={`Open shopping bag with ${cartCount} items`}
-              className="flex items-center gap-1.5 bg-inkDark hover:bg-stone-800 text-white px-3.5 py-2 rounded-lg text-xs font-extrabold transition"
+              className="flex items-center gap-1.5 bg-inkDark hover:bg-stone-800 text-white px-3 py-1.5 rounded-lg text-xs font-extrabold transition"
             >
               <ShoppingBag className="w-3.5 h-3.5 text-mustardPop" aria-hidden="true" />
               <span>Bag</span>

@@ -6,7 +6,6 @@ export default function OfferSection({ onAddSingle, onAddFullLook, onNotify }) {
   const [comboSize, setComboSize] = useState("5-8Y");
   const [copied, setCopied] = useState(false);
 
-  // Exact dynamic math: 999 + 899 + 499 = 2397 -> 15% off = 2037 (Save 360)
   const original = comboItems.reduce((sum, item) => sum + item.price, 0);
   const combo = Math.round(original * 0.85);
   const saved = original - combo;
@@ -21,10 +20,10 @@ export default function OfferSection({ onAddSingle, onAddFullLook, onNotify }) {
   return (
     <section id="offer" className="bg-tealAccent text-white py-10 my-4 relative overflow-hidden">
       <div className="max-w-6xl mx-auto px-4 sm:px-6 space-y-6">
-        {/* Top Coupon Strip (CLOUD15) */}
-        <div className="bg-sandBand text-inkDark rounded-xl p-3.5 sm:px-5 border-2 border-inkDark flex flex-col sm:flex-row items-center justify-between gap-3">
+        {/* Top Coupon Strip */}
+        <div className="bg-sandBand text-inkDark rounded-xl p-3.5 sm:px-5 border border-amber-300 flex flex-col sm:flex-row items-center justify-between gap-3">
           <div className="flex items-center gap-3">
-            <span className="-rotate-3 inline-block px-2.5 py-1 bg-coralBrand text-white font-display font-bold text-xs rounded border border-inkDark shadow-sm">
+            <span className="-rotate-3 inline-block px-2.5 py-1 bg-coralBrand text-white font-display font-bold text-xs rounded shadow-sm">
               SALE 15% OFF
             </span>
             <p className="text-xs sm:text-sm font-extrabold">
@@ -43,13 +42,13 @@ export default function OfferSection({ onAddSingle, onAddFullLook, onNotify }) {
 
         {/* 3-Piece Combo Deal */}
         <div className="grid lg:grid-cols-12 gap-6 items-center">
-          <div className="lg:col-span-5 relative rounded-2xl overflow-hidden h-64 border-2 border-white/20">
+          <div className="lg:col-span-5 relative rounded-2xl overflow-hidden h-64 border border-teal-700">
             <img
-              src="https://images.unsplash.com/photo-1503919545889-aef636e10ad4?auto=format&fit=crop&w=800&q=85"
+              src="https://images.unsplash.com/photo-1519238263530-99bdd11df2ea?auto=format&fit=crop&w=800&q=85"
               alt="3-piece cotton hoodie, joggers, and inner t-shirt combo"
               className="w-full h-full object-cover"
             />
-            <span className="absolute top-3 left-3 -rotate-2 bg-mustardPop text-inkDark border border-inkDark px-3 py-1 rounded-md text-xs font-extrabold">
+            <span className="absolute top-3 left-3 -rotate-2 bg-mustardPop text-inkDark px-3 py-1 rounded-md text-xs font-extrabold shadow-sm">
               Combo Deal • Save {formatPrice(saved)}
             </span>
           </div>
@@ -123,7 +122,7 @@ export default function OfferSection({ onAddSingle, onAddFullLook, onNotify }) {
               </div>
               <button
                 onClick={() => onAddFullLook(comboSize)}
-                className="px-5 py-2.5 rounded-xl bg-mustardPop hover:bg-amber-400 text-inkDark font-display font-bold text-sm border-2 border-inkDark shadow-[3px_3px_0px_#1C1917] transition"
+                className="px-5 py-2.5 rounded-xl bg-mustardPop hover:bg-amber-400 text-inkDark font-display font-bold text-sm shadow-[0_4px_0_#B45309] active:translate-y-0.5 transition"
               >
                 Add 3-Piece Combo ({comboSize})
               </button>
