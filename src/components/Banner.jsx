@@ -50,12 +50,13 @@ export default function Banner() {
       </svg>
 
       <div className="max-w-6xl mx-auto px-4 sm:px-6 py-8 sm:py-12 grid md:grid-cols-12 gap-7 items-center relative z-10">
-        <div className="md:col-span-7 space-y-4">
+        {/* Left: min-w-0 prevents mobile flex/grid overflow */}
+        <div className="md:col-span-7 min-w-0 space-y-4">
           <span className="inline-block px-3 py-1 bg-white border border-amber-300 rounded-full text-xs font-extrabold text-tealAccent">
             100% Soft Indian Cotton • Ages 0–12
           </span>
 
-          <h1 className="font-display text-3xl sm:text-5xl font-bold text-inkDark leading-[1.12]">
+          <h1 className="font-display text-3xl sm:text-5xl font-bold text-inkDark leading-[1.12] break-words">
             Soft everyday clothes for{" "}
             <span className="text-coralBrand underline decoration-mustardPop decoration-4 underline-offset-4">
               playful kids.
@@ -69,7 +70,7 @@ export default function Banner() {
           <div className="pt-1 flex flex-wrap items-center gap-3">
             <a
               href="#suggested"
-              className="inline-block px-6 py-3 rounded-xl bg-coralBrand hover:bg-coralDark text-white font-display font-semibold text-sm sm:text-base shadow-[0_4px_0_#B8402E] active:translate-y-0.5 transition"
+              className="inline-block px-5 sm:px-6 py-3 rounded-xl bg-coralBrand hover:bg-coralDark text-white font-display font-semibold text-sm sm:text-base shadow-[0_4px_0_#B8402E] active:translate-y-0.5 transition"
             >
               Shop New Collection →
             </a>
@@ -77,15 +78,16 @@ export default function Banner() {
               href={waHeroUrl}
               target="_blank"
               rel="noreferrer"
-              className="inline-flex items-center gap-1.5 px-5 py-3 rounded-xl bg-white hover:bg-green-50 text-whatsappGreen border border-green-300 font-extrabold text-xs sm:text-sm transition"
+              className="inline-flex items-center gap-1.5 px-4 sm:px-5 py-3 rounded-xl bg-white hover:bg-green-50 text-whatsappGreen border border-green-300 font-extrabold text-xs sm:text-sm transition"
             >
-              <MessageCircle className="w-4 h-4" aria-hidden="true" />
+              <MessageCircle className="w-4 h-4 shrink-0" aria-hidden="true" />
               Order on WhatsApp
             </a>
           </div>
         </div>
 
-        <div className="md:col-span-5">
+        {/* Right: min-w-0 prevents image frame from pushing viewport width */}
+        <div className="md:col-span-5 min-w-0">
           <div className="relative rounded-2xl overflow-hidden border-2 border-inkDark shadow-[5px_5px_0px_#1C1917] h-60 sm:h-72 bg-amber-100">
             <img
               src="https://images.unsplash.com/photo-1518831959646-742c3a14ebf7?auto=format&fit=crop&w=900&q=85"

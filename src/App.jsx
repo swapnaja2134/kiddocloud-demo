@@ -26,7 +26,6 @@ export default function App() {
   const [contactError, setContactError] = useState("");
   const [couponUnlocked, setCouponUnlocked] = useState(false);
 
-  // Start empty (0) for new visitors; load only if previously saved in localStorage
   const [wishlist, setWishlist] = useState(() => {
     try {
       const saved = localStorage.getItem(STORAGE_WISH_KEY);
@@ -166,7 +165,7 @@ export default function App() {
   const totalCartItems = cart.reduce((acc, item) => acc + item.qty, 0);
 
   return (
-    <div className="min-h-screen bg-creamBg text-inkDark relative selection:bg-coralBrand selection:text-white">
+    <div className="min-h-screen w-full overflow-x-hidden bg-creamBg text-inkDark relative selection:bg-coralBrand selection:text-white">
       {/* Staggered Off-White Watermark Doodles Across Entire Background */}
       <PageDoodleBackground />
 
@@ -325,7 +324,7 @@ export default function App() {
                     }}
                     aria-label="Email or WhatsApp number"
                     placeholder="Email or 10-digit mobile"
-                    className="flex-1 px-3 py-2 rounded-lg bg-white border border-amber-300 text-xs text-inkDark placeholder-stone-400 focus:outline-none focus:border-coralBrand"
+                    className="flex-1 min-w-0 px-3 py-2 rounded-lg bg-white border border-amber-300 text-xs text-inkDark placeholder-stone-400 focus:outline-none focus:border-coralBrand"
                   />
                   <button
                     type="submit"

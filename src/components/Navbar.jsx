@@ -26,8 +26,8 @@ export default function Navbar({
 
   return (
     <>
-      <div className="bg-tealAccent text-white text-[11px] sm:text-xs py-1.5 px-3 text-center font-semibold tracking-wide">
-        Pune’s Soft Cotton Kidswear • Cash on Delivery • Free Shipping on ₹999 and above
+      <div className="bg-tealAccent text-white text-[11px] sm:text-xs py-1.5 px-3 text-center font-semibold leading-snug">
+        Pune’s Soft Cotton Kidswear • Cash on Delivery • Free Shipping ₹999+
       </div>
 
       <header
@@ -41,15 +41,15 @@ export default function Navbar({
           }`}
         >
           {/* Custom Cloud & Kite Logo */}
-          <a href="#" className="flex items-center gap-2 group shrink-0">
+          <a href="#" className="flex items-center gap-2 group min-w-0">
             <svg
-              width={scrolled ? "30" : "36"}
-              height={scrolled ? "30" : "36"}
+              width={scrolled ? "28" : "32"}
+              height={scrolled ? "28" : "32"}
               viewBox="0 0 40 40"
               fill="none"
               xmlns="http://www.w3.org/2000/svg"
               aria-hidden="true"
-              className="transition-all duration-200"
+              className="shrink-0 transition-all duration-200"
             >
               <rect width="40" height="40" rx="10" fill="#E85D4A" />
               <path
@@ -58,16 +58,16 @@ export default function Navbar({
               />
               <path d="M21 15L24 19L21 23L18 19L21 15Z" fill="#F59E0B" />
             </svg>
-            <div>
+            <div className="min-w-0">
               <span
-                className={`font-display font-bold tracking-tight text-inkDark block leading-none transition-all ${
-                  scrolled ? "text-lg" : "text-xl"
+                className={`font-display font-bold tracking-tight text-inkDark block leading-none truncate transition-all ${
+                  scrolled ? "text-base sm:text-lg" : "text-lg sm:text-xl"
                 }`}
               >
                 Kiddo<span className="text-coralBrand">Cloud</span>
               </span>
               {!scrolled && (
-                <span className="text-[10px] font-bold text-tealAccent tracking-wide block mt-0.5">
+                <span className="text-[9px] sm:text-[10px] font-bold text-tealAccent tracking-wide block mt-0.5 truncate">
                   Pune’s soft cotton kidswear
                 </span>
               )}
@@ -85,7 +85,7 @@ export default function Navbar({
           </nav>
 
           {/* Actions */}
-          <div className="flex items-center gap-2">
+          <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
             <div className="hidden lg:flex items-center bg-white border border-stone-300 rounded-lg px-2.5 py-1 w-44 focus-within:border-coralBrand transition">
               <Search className="w-3.5 h-3.5 text-stone-400 mr-1.5" aria-hidden="true" />
               <input
@@ -131,7 +131,7 @@ export default function Navbar({
             <button
               onClick={onOpenCart}
               aria-label={`Open shopping bag with ${cartCount} items`}
-              className="flex items-center gap-1.5 bg-inkDark hover:bg-stone-800 text-white px-3 py-1.5 rounded-lg text-xs font-extrabold transition"
+              className="flex items-center gap-1.5 bg-inkDark hover:bg-stone-800 text-white px-2.5 sm:px-3 py-1.5 rounded-lg text-xs font-extrabold transition"
             >
               <ShoppingBag className="w-3.5 h-3.5 text-mustardPop" aria-hidden="true" />
               <span>Bag</span>
