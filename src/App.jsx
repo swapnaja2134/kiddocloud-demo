@@ -346,61 +346,61 @@ export default function App() {
         </div>
       </section>
 
-      {/* 7. Deep Navy Store Footer */}
-      <footer className="bg-slate-900 text-slate-300 mt-8">
+      {/* 7. Pastel Mint Sky & Lavender Store Footer */}
+      <footer className="border-t border-sky-200/80 bg-gradient-to-r from-emerald-50/90 via-sky-50/90 to-violet-50/90 backdrop-blur-md text-slate-700 mt-8">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 py-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-8">
           <div className="lg:col-span-4 space-y-3">
             <div className="flex items-center gap-2.5">
-              <span className="w-9 h-9 rounded-xl bg-gradient-to-br from-emerald-400 via-sky-400 to-violet-400 flex items-center justify-center text-slate-950 font-editorial font-bold text-lg">
+              <span className="w-9 h-9 rounded-xl bg-gradient-to-br from-emerald-400 via-cobaltPop to-violetPop flex items-center justify-center text-white font-editorial font-bold text-lg">
                 K
               </span>
-              <span className="font-editorial text-xl font-bold text-white">
-                Kiddo<span className="text-sky-400">Cloud</span>
+              <span className="font-editorial text-xl font-bold text-slateDeep">
+                Kiddo<span className="text-cobaltPop">Cloud</span>
               </span>
             </div>
-            <p className="text-xs text-slate-300 leading-relaxed max-w-xs">
+            <p className="text-xs text-slate-700 leading-relaxed max-w-xs">
               Everyday cotton outfits, party wear, and cozy night suits designed for kids aged 0–12 years.
             </p>
-            <div className="space-y-1 text-xs text-slate-300 pt-1">
+            <div className="space-y-1 text-xs text-slate-700 pt-1">
               <p className="flex items-center gap-1.5">
-                <MapPin className="w-3.5 h-3.5 text-sky-400" aria-hidden="true" /> Pune, Maharashtra, India
+                <MapPin className="w-3.5 h-3.5 text-cobaltPop" aria-hidden="true" /> Pune, Maharashtra, India
               </p>
               <p className="flex items-center gap-1.5">
-                <Phone className="w-3.5 h-3.5 text-emerald-400" aria-hidden="true" /> Parent Support: Mon–Sat, 10 AM – 7 PM
+                <Phone className="w-3.5 h-3.5 text-emerald-600" aria-hidden="true" /> Parent Support: Mon–Sat, 10 AM – 7 PM
               </p>
             </div>
           </div>
 
           <div className="lg:col-span-2 space-y-2.5">
-            <h4 className="text-xs font-bold uppercase tracking-wider text-white">Shop</h4>
-            <ul className="space-y-1.5 text-xs text-slate-300">
-              <li><button onClick={() => handleSelectCategory("Daily Wear")} className="hover:text-sky-400">Daily Wear</button></li>
-              <li><button onClick={() => handleSelectCategory("Party & Ethnic")} className="hover:text-sky-400">Party & Ethnic</button></li>
-              <li><button onClick={() => handleSelectCategory("Night Suits")} className="hover:text-sky-400">Night Suits</button></li>
-              <li><button onClick={() => handleSelectCategory("School & Play")} className="hover:text-sky-400">School & Play</button></li>
+            <h4 className="text-xs font-bold uppercase tracking-wider text-slateDeep">Shop</h4>
+            <ul className="space-y-1.5 text-xs text-slate-700">
+              <li><button onClick={() => handleSelectCategory("Daily Wear")} className="hover:text-cobaltPop">Daily Wear</button></li>
+              <li><button onClick={() => handleSelectCategory("Party & Ethnic")} className="hover:text-cobaltPop">Party & Ethnic</button></li>
+              <li><button onClick={() => handleSelectCategory("Night Suits")} className="hover:text-cobaltPop">Night Suits</button></li>
+              <li><button onClick={() => handleSelectCategory("School & Play")} className="hover:text-cobaltPop">School & Play</button></li>
             </ul>
           </div>
 
           <div className="lg:col-span-2 space-y-2.5">
-            <h4 className="text-xs font-bold uppercase tracking-wider text-white">Quick Links</h4>
-            <ul className="space-y-1.5 text-xs text-slate-300">
-              <li><a href="#new-arrivals" className="hover:text-sky-400">New Arrivals</a></li>
-              <li><a href="#categories" className="hover:text-sky-400">All Categories</a></li>
-              <li><a href="#combo-offer" className="hover:text-sky-400">3-Piece Combo</a></li>
-              <li><a href="#promise" className="hover:text-sky-400">Size Guide & Returns</a></li>
+            <h4 className="text-xs font-bold uppercase tracking-wider text-slateDeep">Quick Links</h4>
+            <ul className="space-y-1.5 text-xs text-slate-700">
+              <li><a href="#new-arrivals" className="hover:text-cobaltPop">New Arrivals</a></li>
+              <li><a href="#categories" className="hover:text-cobaltPop">All Categories</a></li>
+              <li><a href="#combo-offer" className="hover:text-cobaltPop">3-Piece Combo</a></li>
+              <li><a href="#promise" className="hover:text-cobaltPop">Size Guide & Returns</a></li>
             </ul>
           </div>
 
           <div className="lg:col-span-4 space-y-2.5">
-            <h4 className="text-xs font-bold uppercase tracking-wider text-white flex items-center gap-1.5">
-              <Sparkles className="w-3.5 h-3.5 text-sky-400" aria-hidden="true" /> Get 15% Off Your First Order
+            <h4 className="text-xs font-bold uppercase tracking-wider text-slateDeep flex items-center gap-1.5">
+              <Sparkles className="w-3.5 h-3.5 text-violetPop" aria-hidden="true" /> Get 15% Off Your First Order
             </h4>
-            <p className="text-xs text-slate-300">
-              Enter your email or WhatsApp number to unlock coupon code <strong className="text-white">CLOUD15</strong>.
+            <p className="text-xs text-slate-700">
+              Enter your email or WhatsApp number to unlock coupon code <strong className="text-slateDeep">CLOUD15</strong>.
             </p>
             {couponUnlocked ? (
-              <div className="p-3 rounded-xl bg-emerald-500/15 border border-emerald-400/30 text-emerald-300 text-xs font-semibold flex items-center gap-2">
-                <CheckCircle2 className="w-4 h-4 shrink-0" aria-hidden="true" />
+              <div className="p-3 rounded-xl bg-emerald-100/80 border border-emerald-300 text-emerald-900 text-xs font-semibold flex items-center gap-2">
+                <CheckCircle2 className="w-4 h-4 shrink-0 text-emerald-700" aria-hidden="true" />
                 <span>Unlocked! Use code <strong>CLOUD15</strong> in your Shopping Bag.</span>
               </div>
             ) : (
@@ -415,23 +415,23 @@ export default function App() {
                     }}
                     aria-label="Email or WhatsApp number"
                     placeholder="Email or 10-digit mobile"
-                    className="flex-1 px-3.5 py-2 rounded-xl bg-slate-800 border border-slate-700 text-xs text-white placeholder-slate-400 focus:outline-none focus:border-sky-400"
+                    className="flex-1 px-3.5 py-2 rounded-xl bg-white border border-sky-200 text-xs text-slateDeep placeholder-slate-400 focus:outline-none focus:border-cobaltPop"
                   />
                   <button
                     type="submit"
-                    className="px-4 py-2 rounded-xl bg-sky-500 hover:bg-sky-400 text-slate-950 text-xs font-bold transition shrink-0"
+                    className="px-4 py-2 rounded-xl bg-cobaltPop hover:bg-violetPop text-white text-xs font-bold transition shrink-0"
                   >
                     Get Code
                   </button>
                 </div>
-                {contactError && <p className="text-[11px] text-rose-400">{contactError}</p>}
+                {contactError && <p className="text-[11px] text-rose-600 font-medium">{contactError}</p>}
               </form>
             )}
             <div className="flex flex-wrap gap-1.5 pt-2">
               {["UPI", "Cards", "NetBanking", "Cash on Delivery"].map((pay) => (
                 <span
                   key={pay}
-                  className="px-2 py-0.5 rounded bg-slate-800 border border-slate-700 text-slate-300 text-[10px] font-semibold"
+                  className="px-2 py-0.5 rounded bg-white/90 border border-sky-200 text-slate-700 text-[10px] font-semibold"
                 >
                   {pay}
                 </span>
@@ -440,7 +440,7 @@ export default function App() {
           </div>
         </div>
 
-        <div className="border-t border-slate-800 py-4 px-4 text-center text-[11px] text-slate-400">
+        <div className="border-t border-sky-200/70 py-4 px-4 text-center text-[11px] text-slate-600">
           © 2026 KiddoCloud Kids' Apparel • All Rights Reserved
         </div>
       </footer>
