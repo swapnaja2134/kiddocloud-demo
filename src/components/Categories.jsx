@@ -6,15 +6,15 @@ export default function Categories({ activeCategory, onSelectCategory }) {
       id: "Daily Wear",
       title: "Daily Wear",
       sub: "Shirts, shorts & joggers",
-      img: "https://images.unsplash.com/photo-1503919545889-aef636e10ad4?auto=format&fit=crop&w=600&q=80",
+      img: "https://images.unsplash.com/photo-1519238263530-99bdd11df2ea?auto=format&fit=crop&w=600&q=80",
       alt: "Daily wear cotton shirts and shorts",
     },
     {
       id: "Party & Ethnic",
       title: "Party & Ethnic",
       sub: "Frocks & festive kurtas",
-      img: "https://images.unsplash.com/photo-1596870230751-ebdfce98ec42?auto=format&fit=crop&w=600&q=80",
-      alt: "Party and festive kids wear",
+      img: "https://images.unsplash.com/photo-1622290291468-a28f7a7dc6a8?auto=format&fit=crop&w=600&q=80",
+      alt: "Party and festive Indian ethnic wear",
     },
     {
       id: "Night Suits",
@@ -27,7 +27,7 @@ export default function Categories({ activeCategory, onSelectCategory }) {
       id: "School & Play",
       title: "School & Play",
       sub: "Everyday tee value packs",
-      img: "https://images.unsplash.com/photo-1514090458221-65bb69cf63e6?auto=format&fit=crop&w=600&q=80",
+      img: "https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=600&q=80",
       alt: "School and play cotton t-shirts",
     },
   ];

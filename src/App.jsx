@@ -9,8 +9,8 @@ import SuggestedProducts from "./components/SuggestedProducts";
 import OfferSection from "./components/OfferSection";
 import CartDrawer from "./components/CartDrawer";
 
-const STORAGE_CART_KEY = "kiddocloud_cart_v2";
-const STORAGE_WISH_KEY = "kiddocloud_wishlist_v2";
+const STORAGE_CART_KEY = "kiddocloud_cart_v3";
+const STORAGE_WISH_KEY = "kiddocloud_wishlist_v3";
 
 export default function App() {
   const [activeCategory, setActiveCategory] = useState("All");
@@ -26,33 +26,30 @@ export default function App() {
   const [contactError, setContactError] = useState("");
   const [couponUnlocked, setCouponUnlocked] = useState(false);
 
+  // Start empty (0) for new visitors; load only if previously saved in localStorage
   const [wishlist, setWishlist] = useState(() => {
     try {
       const saved = localStorage.getItem(STORAGE_WISH_KEY);
-      return saved ? new Set(JSON.parse(saved)) : new Set([2]);
+      return saved ? new Set(JSON.parse(saved)) : new Set();
     } catch {
-      return new Set([2]);
+      return new Set();
     }
   });
 
   const [cart, setCart] = useState(() => {
     try {
       const saved = localStorage.getItem(STORAGE_CART_KEY);
-      if (saved) return JSON.parse(saved);
+      return saved ? JSON.parse(saved) : [];
     } catch {
-      // ignore
+      return [];
     }
-    return [
-      { ...initialProducts[0], size: "2-5Y", cartKey: "1-2-5Y-1299", qty: 1 },
-      { ...initialProducts[2], size: "0-2Y", cartKey: "3-0-2Y-899", qty: 1 },
-    ];
   });
 
   useEffect(() => {
     try {
       localStorage.setItem(STORAGE_CART_KEY, JSON.stringify(cart));
     } catch {
-      // ignore
+      // ignore storage errors
     }
   }, [cart]);
 
@@ -60,7 +57,7 @@ export default function App() {
     try {
       localStorage.setItem(STORAGE_WISH_KEY, JSON.stringify([...wishlist]));
     } catch {
-      // ignore
+      // ignore storage errors
     }
   }, [wishlist]);
 
@@ -170,7 +167,7 @@ export default function App() {
 
   return (
     <div className="min-h-screen bg-creamBg text-inkDark relative selection:bg-coralBrand selection:text-white">
-      {/* Off-White Watermark Doodles Across Entire Background */}
+      {/* Staggered Off-White Watermark Doodles Across Entire Background */}
       <PageDoodleBackground />
 
       <Navbar
@@ -228,7 +225,7 @@ export default function App() {
 
       {/* 5. Slim Trust Strip */}
       <section className="max-w-6xl mx-auto px-4 sm:px-6 py-6 relative z-10">
-        <div className="bg-white border-2 border-stone-200 rounded-xl px-5 py-4 grid grid-cols-1 sm:grid-cols-3 gap-4">
+        <div className="bg-white border border-stone-200 rounded-xl px-5 py-4 grid grid-cols-1 sm:grid-cols-3 gap-4 shadow-sm">
           <div className="flex items-center gap-3">
             <ShieldCheck className="w-6 h-6 text-tealAccent shrink-0" aria-hidden="true" />
             <div>
@@ -253,50 +250,50 @@ export default function App() {
         </div>
       </section>
 
-      {/* 6. Store Footer */}
-      <footer className="bg-inkDark text-stone-300 mt-4 relative z-10">
+      {/* 6. Light Warm Sand Store Footer */}
+      <footer className="bg-sandBand/65 border-t border-amber-200/80 text-stone-700 mt-4 relative z-10">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 py-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-8">
           <div className="lg:col-span-4 space-y-2.5">
-            <span className="font-display text-xl font-bold text-white block">
+            <span className="font-display text-xl font-bold text-inkDark block">
               Kiddo<span className="text-coralBrand">Cloud</span>
             </span>
-            <p className="text-xs text-stone-300 leading-relaxed max-w-xs">
+            <p className="text-xs text-stone-700 leading-relaxed max-w-xs">
               Pune’s soft cotton kidswear studio. Everyday sets, festive wear, and night suits for ages 0–12.
             </p>
-            <div className="space-y-1 text-xs text-stone-300 pt-1">
+            <div className="space-y-1 text-xs text-stone-700 pt-1 font-semibold">
               <p className="flex items-center gap-1.5">
-                <MapPin className="w-3.5 h-3.5 text-mustardPop" aria-hidden="true" /> Pune, Maharashtra
+                <MapPin className="w-3.5 h-3.5 text-coralBrand" aria-hidden="true" /> Pune, Maharashtra
               </p>
               <p className="flex items-center gap-1.5">
                 <Phone className="w-3.5 h-3.5 text-whatsappGreen" aria-hidden="true" /> WhatsApp & Call: Mon–Sat, 10 AM – 7 PM
               </p>
               <p className="flex items-center gap-1.5">
-                <Truck className="w-3.5 h-3.5 text-coralBrand" aria-hidden="true" /> Cash on Delivery Available
+                <Truck className="w-3.5 h-3.5 text-tealAccent" aria-hidden="true" /> Cash on Delivery Available
               </p>
             </div>
           </div>
 
           <div className="lg:col-span-2 space-y-2">
-            <h4 className="text-xs font-extrabold uppercase tracking-wider text-white">Shop</h4>
-            <ul className="space-y-1.5 text-xs text-stone-300">
-              <li><button onClick={() => handleSelectCategory("Daily Wear")} className="hover:text-mustardPop">Daily Wear</button></li>
-              <li><button onClick={() => handleSelectCategory("Party & Ethnic")} className="hover:text-mustardPop">Party & Ethnic</button></li>
-              <li><button onClick={() => handleSelectCategory("Night Suits")} className="hover:text-mustardPop">Night Suits</button></li>
-              <li><button onClick={() => handleSelectCategory("School & Play")} className="hover:text-mustardPop">School & Play</button></li>
+            <h4 className="text-xs font-extrabold uppercase tracking-wider text-inkDark">Shop</h4>
+            <ul className="space-y-1.5 text-xs text-stone-700 font-semibold">
+              <li><button onClick={() => handleSelectCategory("Daily Wear")} className="hover:text-coralBrand">Daily Wear</button></li>
+              <li><button onClick={() => handleSelectCategory("Party & Ethnic")} className="hover:text-coralBrand">Party & Ethnic</button></li>
+              <li><button onClick={() => handleSelectCategory("Night Suits")} className="hover:text-coralBrand">Night Suits</button></li>
+              <li><button onClick={() => handleSelectCategory("School & Play")} className="hover:text-coralBrand">School & Play</button></li>
             </ul>
           </div>
 
           <div className="lg:col-span-2 space-y-2">
-            <h4 className="text-xs font-extrabold uppercase tracking-wider text-white">Help</h4>
-            <ul className="space-y-1.5 text-xs text-stone-300">
-              <li><button onClick={() => setSizeGuideOpen(true)} className="hover:text-mustardPop">Size Guide</button></li>
-              <li><a href="#offer" className="hover:text-mustardPop">3-Piece Combo</a></li>
+            <h4 className="text-xs font-extrabold uppercase tracking-wider text-inkDark">Help</h4>
+            <ul className="space-y-1.5 text-xs text-stone-700 font-semibold">
+              <li><button onClick={() => setSizeGuideOpen(true)} className="hover:text-coralBrand">Size Guide</button></li>
+              <li><a href="#offer" className="hover:text-coralBrand">3-Piece Combo</a></li>
               <li>
                 <a
                   href={`https://wa.me/${WHATSAPP_NUMBER}`}
                   target="_blank"
                   rel="noreferrer"
-                  className="hover:text-mustardPop inline-flex items-center gap-1"
+                  className="hover:text-coralBrand inline-flex items-center gap-1"
                 >
                   <MessageCircle className="w-3 h-3 text-whatsappGreen" /> WhatsApp Support
                 </a>
@@ -305,14 +302,14 @@ export default function App() {
           </div>
 
           <div className="lg:col-span-4 space-y-2.5">
-            <h4 className="text-xs font-extrabold uppercase tracking-wider text-white">
+            <h4 className="text-xs font-extrabold uppercase tracking-wider text-inkDark">
               Unlock 15% Off First Order
             </h4>
-            <p className="text-xs text-stone-300">
-              Enter your email or WhatsApp number for code <strong className="text-mustardPop">CLOUD15</strong>.
+            <p className="text-xs text-stone-700">
+              Enter your email or WhatsApp number for code <strong className="text-coralBrand">CLOUD15</strong>.
             </p>
             {couponUnlocked ? (
-              <div className="p-2.5 rounded-lg bg-tealAccent/40 border border-teal-500 text-teal-200 text-xs font-bold flex items-center gap-2">
+              <div className="p-2.5 rounded-lg bg-emerald-100 border border-emerald-300 text-tealAccent text-xs font-bold flex items-center gap-2">
                 <CheckCircle2 className="w-4 h-4 shrink-0" />
                 <span>Unlocked! Use code <strong>CLOUD15</strong> in your Bag.</span>
               </div>
@@ -328,7 +325,7 @@ export default function App() {
                     }}
                     aria-label="Email or WhatsApp number"
                     placeholder="Email or 10-digit mobile"
-                    className="flex-1 px-3 py-2 rounded-lg bg-stone-800 border border-stone-700 text-xs text-white placeholder-stone-400 focus:outline-none focus:border-mustardPop"
+                    className="flex-1 px-3 py-2 rounded-lg bg-white border border-amber-300 text-xs text-inkDark placeholder-stone-400 focus:outline-none focus:border-coralBrand"
                   />
                   <button
                     type="submit"
@@ -337,14 +334,14 @@ export default function App() {
                     Get Code
                   </button>
                 </div>
-                {contactError && <p className="text-[11px] text-rose-400">{contactError}</p>}
+                {contactError && <p className="text-[11px] text-rose-600 font-semibold">{contactError}</p>}
               </form>
             )}
             <div className="flex flex-wrap gap-1.5 pt-1">
               {["Cash on Delivery", "UPI", "Cards", "NetBanking"].map((pay) => (
                 <span
                   key={pay}
-                  className="px-2 py-0.5 rounded bg-stone-800 border border-stone-700 text-stone-200 text-[10px] font-bold"
+                  className="px-2 py-0.5 rounded bg-white border border-amber-200 text-stone-700 text-[10px] font-bold"
                 >
                   {pay}
                 </span>
@@ -353,7 +350,7 @@ export default function App() {
           </div>
         </div>
 
-        <div className="border-t border-stone-800 py-4 px-4 text-center text-[11px] text-stone-400">
+        <div className="border-t border-amber-200/70 py-4 px-4 text-center text-[11px] text-stone-600 font-semibold">
           © 2026 KiddoCloud Kids' Apparel • Pune, India
         </div>
       </footer>

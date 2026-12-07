@@ -18,8 +18,8 @@ export const products = [
     price: 1299,
     isNew: true,
     badge: "Bestseller",
-    img: "https://images.unsplash.com/photo-1503919545889-aef636e10ad4?auto=format&fit=crop&w=700&q=80",
-    alt: "Child wearing a casual cotton shirt and shorts outfit",
+    img: "https://images.unsplash.com/photo-1519238263530-99bdd11df2ea?auto=format&fit=crop&w=700&q=80",
+    alt: "Boy wearing sky blue cotton button-up shirt and matching shorts",
     desc: "Soft 100% cotton shirt and matching shorts with an easy elastic waist for all-day play.",
   },
   {
@@ -66,8 +66,8 @@ export const products = [
     price: 1899,
     isNew: false,
     badge: null,
-    img: "https://images.unsplash.com/photo-1596870230751-ebdfce98ec42?auto=format&fit=crop&w=700&q=80",
-    alt: "Child dressed in a traditional festive outfit",
+    img: "https://images.unsplash.com/photo-1622290291468-a28f7a7dc6a8?auto=format&fit=crop&w=700&q=80",
+    alt: "Child dressed in traditional festive Indian ethnic wear",
     desc: "Light, breathable festive kurta with soft cotton pyjama for weddings and family functions.",
   },
   {
@@ -78,8 +78,8 @@ export const products = [
     price: 999,
     isNew: false,
     badge: "Value Pack",
-    img: "https://images.unsplash.com/photo-1514090458221-65bb69cf63e6?auto=format&fit=crop&w=700&q=80",
-    alt: "Kids wearing colorful everyday cotton crew-neck t-shirts",
+    img: "https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=700&q=80",
+    alt: "Plain soft cotton crew-neck t-shirt flat lay",
     desc: "Three everyday round-neck cotton t-shirts built for daily school and park runs.",
   },
   {
@@ -90,9 +90,9 @@ export const products = [
     price: 1499,
     isNew: true,
     badge: null,
-    img: "https://images.unsplash.com/photo-1519238263530-99bdd11df2ea?auto=format&fit=crop&w=700&q=80",
-    alt: "Child wearing a cozy knit top and joggers outdoors",
-    desc: "Soft cotton top and cuffed track pants built for outdoor play and travel.",
+    img: "https://images.unsplash.com/photo-1556821840-3a63f95609a7?auto=format&fit=crop&w=700&q=80",
+    alt: "Soft pullover cotton hoodie",
+    desc: "Soft cotton pullover hoodie and cuffed track pants built for outdoor play and travel.",
   },
   {
     id: 8,
@@ -114,7 +114,7 @@ export const comboItems = [
     title: "Soft Cotton Hoodie",
     detail: "100% Pure Cotton",
     price: 999,
-    img: "https://images.unsplash.com/photo-1519238263530-99bdd11df2ea?auto=format&fit=crop&w=700&q=80",
+    img: "https://images.unsplash.com/photo-1556821840-3a63f95609a7?auto=format&fit=crop&w=700&q=80",
     alt: "Soft Cotton Hoodie",
   },
   {
@@ -122,7 +122,7 @@ export const comboItems = [
     title: "Comfort Fit Cotton Joggers",
     detail: "Soft Elastic Waist",
     price: 899,
-    img: "https://images.unsplash.com/photo-1503919545889-aef636e10ad4?auto=format&fit=crop&w=700&q=80",
+    img: "https://images.unsplash.com/photo-1552902865-b72c031ac5ea?auto=format&fit=crop&w=700&q=80",
     alt: "Comfort Fit Cotton Joggers",
   },
   {
@@ -130,7 +130,7 @@ export const comboItems = [
     title: "Everyday Inner T-Shirt",
     detail: "Tag-Free Neckline",
     price: 499,
-    img: "https://images.unsplash.com/photo-1514090458221-65bb69cf63e6?auto=format&fit=crop&w=700&q=80",
+    img: "https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=700&q=80",
     alt: "Everyday Inner T-Shirt",
   },
 ];
