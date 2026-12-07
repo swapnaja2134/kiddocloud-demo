@@ -4,17 +4,18 @@ export default {
   theme: {
     extend: {
       fontFamily: {
-        serif: ["Fraunces", "Georgia", "serif"],
-        sans: ["Plus Jakarta Sans", "sans-serif"],
+        display: ["Fredoka", "cursive", "sans-serif"],
+        sans: ["Nunito", "sans-serif"],
       },
       colors: {
-        slateDeep: "#0F172A",
-        mintMist: "#ECFDF5",
-        cloudSky: "#F0F9FF",
-        wispLavender: "#F5F3FF",
-        cobaltPop: "#2563EB",
-        violetPop: "#7C3AED",
-        emeraldFresh: "#10B981",
+        creamBg: "#FFFBF5",
+        sandBand: "#FEF3C7",
+        inkDark: "#1C1917",
+        coralBrand: "#E85D4A",
+        coralDark: "#C84634",
+        mustardPop: "#F59E0B",
+        tealAccent: "#115E59",
+        whatsappGreen: "#16A34A",
       },
     },
   },

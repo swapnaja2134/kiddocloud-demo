@@ -2,6 +2,13 @@ export const formatPrice = (amount) => `₹${Number(amount).toLocaleString("en-I
 
 export const ALL_SIZES = ["0-2Y", "2-5Y", "5-8Y", "8-12Y"];
 
+export const WHATSAPP_NUMBER = "919822000000"; // Replace with store's real WhatsApp number
+
+export const getWhatsAppOrderUrl = (itemName, size, price) => {
+  const text = `Hi KiddoCloud Pune! I want to order:\n• Item: ${itemName}\n• Size: ${size}\n• Price: ${formatPrice(price)}\nPlease confirm availability (COD / UPI).`;
+  return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(text)}`;
+};
+
 export const products = [
   {
     id: 1,
@@ -13,10 +20,9 @@ export const products = [
     reviews: 142,
     isNew: true,
     badge: "Bestseller",
-    colors: ["#38BDF8", "#A78BFA", "#34D399"],
     img: "https://images.unsplash.com/photo-1519238263530-99bdd11df2ea?auto=format&fit=crop&w=700&q=80",
     alt: "Boy wearing sky blue cotton button-up shirt and matching shorts",
-    desc: "Soft 100% cotton shirt and matching shorts with an easy elastic waist for all-day comfort.",
+    desc: "Soft 100% cotton shirt and matching shorts with an easy elastic waist for all-day play.",
   },
   {
     id: 2,
@@ -28,9 +34,8 @@ export const products = [
     reviews: 98,
     isNew: true,
     badge: "New",
-    colors: ["#C084FC", "#F472B6", "#60A5FA"],
     img: "https://images.unsplash.com/photo-1518831959646-742c3a14ebf7?auto=format&fit=crop&w=700&q=80",
-    alt: "Young girl wearing a flared pastel party frock outdoors",
+    alt: "Young girl wearing a flared party frock outdoors",
     desc: "Lightweight flared party dress with a soft inner cotton lining so it never feels itchy.",
   },
   {
@@ -42,11 +47,10 @@ export const products = [
     rating: 4.9,
     reviews: 215,
     isNew: false,
-    badge: "Super Soft",
-    colors: ["#6EE7B7", "#93C5FD", "#C4B5FD"],
+    badge: null,
     img: "https://images.unsplash.com/photo-1522771930-78848d9293e8?auto=format&fit=crop&w=700&q=80",
-    alt: "Toddler in a soft mint cotton full-sleeve sleepwear set",
-    desc: "Breathable full-sleeve cotton top and pyjama set made for comfortable sleep.",
+    alt: "Toddler in a soft cotton full-sleeve sleepwear set",
+    desc: "Breathable full-sleeve cotton top and pyjama set made for peaceful sleep.",
   },
   {
     id: 4,
@@ -57,10 +61,9 @@ export const products = [
     rating: 4.7,
     reviews: 76,
     isNew: true,
-    badge: "Popular",
-    colors: ["#818CF8", "#60A5FA", "#34D399"],
+    badge: null,
     img: "https://images.unsplash.com/photo-1519457431-44ccd64a579b?auto=format&fit=crop&w=700&q=80",
-    alt: "Child wearing blue denim overalls over a soft striped cotton t-shirt",
+    alt: "Child wearing blue denim overalls over a striped cotton t-shirt",
     desc: "Easy-to-wear soft denim dungaree paired with a pure cotton t-shirt.",
   },
   {
@@ -72,10 +75,9 @@ export const products = [
     rating: 4.9,
     reviews: 118,
     isNew: false,
-    badge: "Festive",
-    colors: ["#4F46E5", "#10B981", "#7C3AED"],
+    badge: null,
     img: "https://images.unsplash.com/photo-1622290291468-a28f7a7dc6a8?auto=format&fit=crop&w=700&q=80",
-    alt: "Child dressed in traditional Indian festive ethnic wear",
+    alt: "Child dressed in traditional Indian festive wear",
     desc: "Light, breathable festive kurta with soft cotton pyjama for weddings and family functions.",
   },
   {
@@ -88,10 +90,9 @@ export const products = [
     reviews: 184,
     isNew: false,
     badge: "Value Pack",
-    colors: ["#38BDF8", "#A78BFA", "#34D399"],
     img: "https://images.unsplash.com/photo-1514090458221-65bb69cf63e6?auto=format&fit=crop&w=700&q=80",
     alt: "Kids wearing colorful everyday cotton crew-neck t-shirts",
-    desc: "Three everyday round-neck cotton t-shirts in pastel blue, mint, and lavender.",
+    desc: "Three everyday round-neck cotton t-shirts built for daily school and park runs.",
   },
   {
     id: 7,
@@ -102,8 +103,7 @@ export const products = [
     rating: 4.7,
     reviews: 63,
     isNew: true,
-    badge: "Cozy",
-    colors: ["#34D399", "#818CF8", "#38BDF8"],
+    badge: null,
     img: "https://images.unsplash.com/photo-1503919545889-aef636e10ad4?auto=format&fit=crop&w=700&q=80",
     alt: "Child wearing a cozy cotton hoodie and cuffed joggers",
     desc: "Soft cotton hoodie and cuffed track pants built for outdoor play and travel.",
@@ -117,8 +117,7 @@ export const products = [
     rating: 4.6,
     reviews: 51,
     isNew: false,
-    badge: "Summer Cool",
-    colors: ["#A78BFA", "#67E8F9", "#6EE7B7"],
+    badge: null,
     img: "https://images.unsplash.com/photo-1471286174890-9c112ffca5b4?auto=format&fit=crop&w=700&q=80",
     alt: "Child relaxing indoors wearing lightweight summer cotton sleepwear",
     desc: "Cool button-down cotton sleep shirt with matching soft shorts.",
@@ -128,32 +127,26 @@ export const products = [
 export const comboItems = [
   {
     id: 7,
-    pin: 1,
     title: "Soft Cotton Hoodie",
     detail: "100% Pure Cotton • Mint Green",
     price: 999,
-    defaultAge: "5-8Y",
     img: "https://images.unsplash.com/photo-1503919545889-aef636e10ad4?auto=format&fit=crop&w=700&q=80",
-    alt: "Soft Mint Green Cotton Hoodie",
+    alt: "Soft Cotton Hoodie",
   },
   {
     id: 1,
-    pin: 2,
     title: "Comfort Fit Cotton Joggers",
     detail: "Soft Elastic Waist • Sky Blue",
     price: 899,
-    defaultAge: "5-8Y",
     img: "https://images.unsplash.com/photo-1519238263530-99bdd11df2ea?auto=format&fit=crop&w=700&q=80",
-    alt: "Sky Blue Comfort Fit Cotton Joggers",
+    alt: "Comfort Fit Cotton Joggers",
   },
   {
     id: 6,
-    pin: 3,
     title: "Everyday Inner T-Shirt",
     detail: "Tag-Free Neck • Soft White",
     price: 499,
-    defaultAge: "5-8Y",
     img: "https://images.unsplash.com/photo-1514090458221-65bb69cf63e6?auto=format&fit=crop&w=700&q=80",
-    alt: "Everyday White Cotton Inner T-Shirt",
+    alt: "Everyday Inner T-Shirt",
   },
 ];
