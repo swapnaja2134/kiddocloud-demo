@@ -1,5 +1,6 @@
 import { MessageCircle } from "lucide-react";
 import { WHATSAPP_NUMBER } from "../data/products";
+import { CloudDoodle, PaperPlaneDoodle, StarDoodle, SparkleDoodle } from "./Doodles";
 
 export default function Banner() {
   const waHeroUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(
@@ -8,25 +9,22 @@ export default function Banner() {
 
   return (
     <section className="relative bg-sandBand/70 overflow-hidden">
-      {/* Subtle Hand-Drawn Star & Cloud Doodles */}
-      <svg
-        className="hidden sm:block absolute top-6 left-10 w-9 h-9 text-coralBrand/25"
-        viewBox="0 0 40 40"
-        fill="currentColor"
-        aria-hidden="true"
-      >
-        <path d="M20 2L24.5 14.5L37 16L27.5 24.5L30.5 37L20 30L9.5 37L12.5 24.5L3 16L15.5 14.5L20 2Z" />
-      </svg>
-      <svg
-        className="hidden md:block absolute bottom-12 right-12 w-16 h-10 text-tealAccent/20"
-        viewBox="0 0 64 40"
-        fill="currentColor"
-        aria-hidden="true"
-      >
-        <path d="M16 36H48C54.6 36 60 30.6 60 24C60 17.8 55.3 12.7 49.2 12.1C47.1 5.2 40.7 0 33 0C24.5 0 17.5 6.2 16.2 14.3C9.4 15.3 4 21.1 4 28C4 32.4 7.6 36 12 36H16Z" />
-      </svg>
+      {/* 1. Top-left corner cloud (Teal) */}
+      <CloudDoodle className="hidden sm:block absolute top-4 left-4 w-16 h-10 text-tealAccent/25 -rotate-6" />
 
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 py-8 sm:py-12 grid md:grid-cols-12 gap-7 items-center">
+      {/* 2. Bottom-left corner sparkle (Mustard) */}
+      <SparkleDoodle className="hidden sm:block absolute bottom-10 left-6 w-7 h-7 text-mustardPop/50" />
+
+      {/* 3. Open center gap between headline & photo (Coral paper plane) */}
+      <PaperPlaneDoodle className="hidden md:block absolute top-10 left-[48%] w-24 h-16 text-coralBrand/40 -rotate-6" />
+
+      {/* 4. Top-right corner star (Coral) */}
+      <StarDoodle className="hidden sm:block absolute top-4 right-5 w-9 h-9 text-coralBrand/30 rotate-12" />
+
+      {/* 5. Bottom-right corner cloud (Teal) */}
+      <CloudDoodle className="hidden md:block absolute bottom-9 right-4 w-14 h-9 text-tealAccent/25 rotate-3" />
+
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 py-8 sm:py-12 grid md:grid-cols-12 gap-7 items-center relative z-10">
         {/* Left: Clean Badge, Single Headline, Primary + WhatsApp CTA */}
         <div className="md:col-span-7 space-y-4">
           <span className="inline-block px-3 py-1 bg-white/90 border border-amber-300 rounded-full text-xs font-extrabold text-tealAccent">

@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { CheckCircle2, Copy } from "lucide-react";
 import { comboItems, ALL_SIZES, formatPrice } from "../data/products";
+import { KiteDoodle, StarDoodle, SparkleDoodle } from "./Doodles";
 
 export default function OfferSection({ onAddSingle, onAddFullLook, onNotify }) {
   const [comboSize, setComboSize] = useState("5-8Y");
@@ -19,7 +20,13 @@ export default function OfferSection({ onAddSingle, onAddFullLook, onNotify }) {
 
   return (
     <section id="offer" className="bg-tealAccent text-white py-10 my-4 relative overflow-hidden">
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 space-y-6">
+      {/* 4 Subtle Corner Doodles (Mustard & Coral on Teal) */}
+      <KiteDoodle className="hidden lg:block absolute top-6 left-4 w-12 h-16 text-mustardPop/30 -rotate-12" />
+      <StarDoodle className="hidden lg:block absolute bottom-5 left-6 w-8 h-8 text-coralBrand/45 rotate-6" />
+      <SparkleDoodle className="hidden lg:block absolute top-8 right-6 w-7 h-7 text-mustardPop/35" />
+      <StarDoodle className="hidden lg:block absolute bottom-6 right-5 w-9 h-9 text-mustardPop/25 -rotate-12" />
+
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 space-y-6 relative z-10">
         {/* Top Coupon Strip */}
         <div className="bg-sandBand text-inkDark rounded-xl p-3.5 sm:px-5 border border-amber-300 flex flex-col sm:flex-row items-center justify-between gap-3">
           <div className="flex items-center gap-3">
