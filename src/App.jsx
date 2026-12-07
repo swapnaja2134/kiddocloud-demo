@@ -1,6 +1,7 @@
 import { useState, useEffect } from "react";
 import { ShieldCheck, Tag, RefreshCw, Truck, Phone, MapPin, CheckCircle2, X, MessageCircle } from "lucide-react";
 import { products as initialProducts, comboItems, WHATSAPP_NUMBER } from "./data/products";
+import { PageDoodleBackground } from "./components/Doodles";
 import Navbar from "./components/Navbar";
 import Banner from "./components/Banner";
 import Categories from "./components/Categories";
@@ -168,7 +169,10 @@ export default function App() {
   const totalCartItems = cart.reduce((acc, item) => acc + item.qty, 0);
 
   return (
-    <div className="min-h-screen bg-creamBg text-inkDark selection:bg-coralBrand selection:text-white">
+    <div className="min-h-screen bg-creamBg text-inkDark relative selection:bg-coralBrand selection:text-white">
+      {/* Off-White Watermark Doodles Across Entire Background */}
+      <PageDoodleBackground />
+
       <Navbar
         searchQuery={searchQuery}
         setSearchQuery={setSearchQuery}
@@ -187,35 +191,35 @@ export default function App() {
       <Banner />
 
       {/* 2. Categories */}
-      <Categories activeCategory={activeCategory} onSelectCategory={handleSelectCategory} />
+      <div className="relative z-10">
+        <Categories activeCategory={activeCategory} onSelectCategory={handleSelectCategory} />
+      </div>
 
-      {/* 3. Suggested Products (with Age Filter sitting only here) */}
-      <SuggestedProducts
-        products={filteredProducts}
-        activeCategory={activeCategory}
-        setActiveCategory={(cat) => {
-          setActiveCategory(cat);
-          setWishlistOnly(false);
-        }}
-        ageFilter={ageFilter}
-        setAgeFilter={setAgeFilter}
-        sortBy={sortBy}
-        setSortBy={setSortBy}
-        wishlist={wishlist}
-        wishlistOnly={wishlistOnly}
-        onToggleWishlist={toggleWishlist}
-        onAddToCart={(id, sz) => addToCart(id, sz)}
-        onOpenSizeGuide={() => setSizeGuideOpen(true)}
-        onResetFilters={() => {
-          setActiveCategory("All");
-          setAgeFilter("All");
-          setSortBy("featured");
-          setSearchQuery("");
-          setWishlistOnly(false);
-        }}
-      />
+      {/* 3. Suggested Products */}
+      <div className="relative z-10">
+        <SuggestedProducts
+          products={filteredProducts}
+          activeCategory={activeCategory}
+          ageFilter={ageFilter}
+          setAgeFilter={setAgeFilter}
+          sortBy={sortBy}
+          setSortBy={setSortBy}
+          wishlist={wishlist}
+          wishlistOnly={wishlistOnly}
+          onToggleWishlist={toggleWishlist}
+          onAddToCart={(id, sz) => addToCart(id, sz)}
+          onOpenSizeGuide={() => setSizeGuideOpen(true)}
+          onResetFilters={() => {
+            setActiveCategory("All");
+            setAgeFilter("All");
+            setSortBy("featured");
+            setSearchQuery("");
+            setWishlistOnly(false);
+          }}
+        />
+      </div>
 
-      {/* 4. Offer Section (3-Piece Combo + CLOUD15 Coupon) */}
+      {/* 4. Offer Section */}
       <OfferSection
         onAddSingle={(id, sz) => addToCart(id, sz)}
         onAddFullLook={handleAddFullCombo}
@@ -223,7 +227,7 @@ export default function App() {
       />
 
       {/* 5. Slim Trust Strip */}
-      <section className="max-w-6xl mx-auto px-4 sm:px-6 py-6">
+      <section className="max-w-6xl mx-auto px-4 sm:px-6 py-6 relative z-10">
         <div className="bg-white border-2 border-stone-200 rounded-xl px-5 py-4 grid grid-cols-1 sm:grid-cols-3 gap-4">
           <div className="flex items-center gap-3">
             <ShieldCheck className="w-6 h-6 text-tealAccent shrink-0" aria-hidden="true" />
@@ -250,7 +254,7 @@ export default function App() {
       </section>
 
       {/* 6. Store Footer */}
-      <footer className="bg-inkDark text-stone-300 mt-4">
+      <footer className="bg-inkDark text-stone-300 mt-4 relative z-10">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 py-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-8">
           <div className="lg:col-span-4 space-y-2.5">
             <span className="font-display text-xl font-bold text-white block">
@@ -357,7 +361,7 @@ export default function App() {
       {/* Size Guide Popup Modal */}
       {sizeGuideOpen && (
         <div className="fixed inset-0 z-50 bg-stone-950/50 flex items-center justify-center p-4">
-          <div className="bg-creamBg border-2 border-inkDark rounded-2xl max-w-md w-full p-5 shadow-[8px_8px_0px_#1C1917] space-y-4">
+          <div className="bg-creamBg border border-stone-300 rounded-2xl max-w-md w-full p-5 shadow-2xl space-y-4">
             <div className="flex items-center justify-between border-b border-stone-200 pb-3">
               <h3 className="font-display text-xl font-bold text-inkDark">Kids' Size Guide</h3>
               <button
@@ -388,7 +392,7 @@ export default function App() {
             </table>
             <button
               onClick={() => setSizeGuideOpen(false)}
-              className="w-full py-2.5 rounded-xl bg-coralBrand text-white font-extrabold text-xs border-2 border-inkDark"
+              className="w-full py-2.5 rounded-xl bg-coralBrand hover:bg-coralDark text-white font-extrabold text-xs shadow-[0_3px_0_#B8402E]"
             >
               Got It
             </button>
@@ -408,7 +412,7 @@ export default function App() {
         <div
           role="status"
           aria-live="polite"
-          className="fixed bottom-5 right-5 z-50 bg-inkDark border-2 border-mustardPop text-white text-xs font-extrabold px-4 py-3 rounded-xl shadow-lg"
+          className="fixed bottom-5 right-5 z-50 bg-inkDark border border-mustardPop text-white text-xs font-extrabold px-4 py-3 rounded-xl shadow-lg"
         >
           {toast}
         </div>

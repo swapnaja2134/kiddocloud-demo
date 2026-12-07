@@ -1,6 +1,5 @@
 import { MessageCircle } from "lucide-react";
 import { WHATSAPP_NUMBER } from "../data/products";
-import { CloudDoodle, PaperPlaneDoodle, StarDoodle, SparkleDoodle } from "./Doodles";
 
 export default function Banner() {
   const waHeroUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(
@@ -8,26 +7,51 @@ export default function Banner() {
   )}`;
 
   return (
-    <section className="relative bg-sandBand/70 overflow-hidden">
-      {/* 1. Top-left corner cloud (Teal) */}
-      <CloudDoodle className="hidden sm:block absolute top-4 left-4 w-16 h-10 text-tealAccent/25 -rotate-6" />
+    <section className="relative bg-sandBand/80 overflow-hidden z-10">
+      {/* Crisp Off-White / White Doodles in Safe Corners & Center Gap */}
+      <svg
+        className="hidden sm:block absolute top-4 left-5 w-16 h-10 text-white/90 pointer-events-none"
+        viewBox="0 0 80 48"
+        fill="currentColor"
+        aria-hidden="true"
+      >
+        <path d="M20 40H60C67.7 40 74 33.7 74 26C74 18.8 68.5 12.9 61.5 12.1C59 5.1 52.3 0 44.3 0C35.2 0 27.6 6.7 26.2 15.5C18.3 16.5 12 23.3 12 31.5C12 36.2 15.6 40 20 40Z" />
+      </svg>
 
-      {/* 2. Bottom-left corner sparkle (Mustard) */}
-      <SparkleDoodle className="hidden sm:block absolute bottom-10 left-6 w-7 h-7 text-mustardPop/50" />
+      <svg
+        className="hidden md:block absolute top-9 left-[49%] w-24 h-16 text-white/95 pointer-events-none"
+        viewBox="0 0 96 64"
+        fill="none"
+        aria-hidden="true"
+      >
+        <path
+          d="M4 54C18 58 32 48 26 38C21 30 12 38 18 46C25 54 44 46 54 34"
+          stroke="currentColor"
+          strokeWidth="2.5"
+          strokeLinecap="round"
+          strokeDasharray="4 5"
+        />
+        <path
+          d="M56 26L90 10L74 42L66 31L56 26Z"
+          fill="currentColor"
+          stroke="currentColor"
+          strokeWidth="2"
+          strokeLinejoin="round"
+        />
+      </svg>
 
-      {/* 3. Open center gap between headline & photo (Coral paper plane) */}
-      <PaperPlaneDoodle className="hidden md:block absolute top-10 left-[48%] w-24 h-16 text-coralBrand/40 -rotate-6" />
-
-      {/* 4. Top-right corner star (Coral) */}
-      <StarDoodle className="hidden sm:block absolute top-4 right-5 w-9 h-9 text-coralBrand/30 rotate-12" />
-
-      {/* 5. Bottom-right corner cloud (Teal) */}
-      <CloudDoodle className="hidden md:block absolute bottom-9 right-4 w-14 h-9 text-tealAccent/25 rotate-3" />
+      <svg
+        className="hidden sm:block absolute top-4 right-6 w-9 h-9 text-white/90 pointer-events-none"
+        viewBox="0 0 44 44"
+        fill="currentColor"
+        aria-hidden="true"
+      >
+        <path d="M22 4L26.2 15.8L38 17.2L29 25.4L31.6 37.5L22 31.2L12.4 37.5L15 25.4L6 17.2L17.8 15.8L22 4Z" />
+      </svg>
 
       <div className="max-w-6xl mx-auto px-4 sm:px-6 py-8 sm:py-12 grid md:grid-cols-12 gap-7 items-center relative z-10">
-        {/* Left: Clean Badge, Single Headline, Primary + WhatsApp CTA */}
         <div className="md:col-span-7 space-y-4">
-          <span className="inline-block px-3 py-1 bg-white/90 border border-amber-300 rounded-full text-xs font-extrabold text-tealAccent">
+          <span className="inline-block px-3 py-1 bg-white border border-amber-300 rounded-full text-xs font-extrabold text-tealAccent">
             100% Soft Indian Cotton • Ages 0–12
           </span>
 
@@ -61,7 +85,6 @@ export default function Banner() {
           </div>
         </div>
 
-        {/* Right: Bright Sunlit Kids Photo */}
         <div className="md:col-span-5">
           <div className="relative rounded-2xl overflow-hidden border-2 border-inkDark shadow-[5px_5px_0px_#1C1917] h-60 sm:h-72 bg-amber-100">
             <img

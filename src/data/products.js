@@ -2,7 +2,7 @@ export const formatPrice = (amount) => `₹${Number(amount).toLocaleString("en-I
 
 export const ALL_SIZES = ["0-2Y", "2-5Y", "5-8Y", "8-12Y"];
 
-export const WHATSAPP_NUMBER = "919822000000"; // Replace with store's real WhatsApp number
+export const WHATSAPP_NUMBER = "919822000000";
 
 export const getWhatsAppOrderUrl = (itemName, size, price) => {
   const text = `Hi KiddoCloud Pune! I want to order:\n• Item: ${itemName}\n• Size: ${size}\n• Price: ${formatPrice(price)}\nPlease confirm availability (COD / UPI).`;
@@ -66,8 +66,8 @@ export const products = [
     price: 1899,
     isNew: false,
     badge: null,
-    img: "https://images.unsplash.com/photo-1617127365659-c47fa864d8bc?auto=format&fit=crop&w=700&q=80",
-    alt: "Festive traditional Indian kurta and pyjama outfit",
+    img: "https://images.unsplash.com/photo-1596870230751-ebdfce98ec42?auto=format&fit=crop&w=700&q=80",
+    alt: "Child dressed in a traditional festive outfit",
     desc: "Light, breathable festive kurta with soft cotton pyjama for weddings and family functions.",
   },
   {

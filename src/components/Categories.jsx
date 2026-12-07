@@ -13,8 +13,8 @@ export default function Categories({ activeCategory, onSelectCategory }) {
       id: "Party & Ethnic",
       title: "Party & Ethnic",
       sub: "Frocks & festive kurtas",
-      img: "https://images.unsplash.com/photo-1617127365659-c47fa864d8bc?auto=format&fit=crop&w=600&q=80",
-      alt: "Party and festive Indian ethnic wear",
+      img: "https://images.unsplash.com/photo-1596870230751-ebdfce98ec42?auto=format&fit=crop&w=600&q=80",
+      alt: "Party and festive kids wear",
     },
     {
       id: "Night Suits",

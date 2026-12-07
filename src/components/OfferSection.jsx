@@ -1,7 +1,6 @@
 import { useState } from "react";
 import { CheckCircle2, Copy } from "lucide-react";
 import { comboItems, ALL_SIZES, formatPrice } from "../data/products";
-import { KiteDoodle, StarDoodle, SparkleDoodle } from "./Doodles";
 
 export default function OfferSection({ onAddSingle, onAddFullLook, onNotify }) {
   const [comboSize, setComboSize] = useState("5-8Y");
@@ -19,12 +18,29 @@ export default function OfferSection({ onAddSingle, onAddFullLook, onNotify }) {
   };
 
   return (
-    <section id="offer" className="bg-tealAccent text-white py-10 my-4 relative overflow-hidden">
-      {/* 4 Subtle Corner Doodles (Mustard & Coral on Teal) */}
-      <KiteDoodle className="hidden lg:block absolute top-6 left-4 w-12 h-16 text-mustardPop/30 -rotate-12" />
-      <StarDoodle className="hidden lg:block absolute bottom-5 left-6 w-8 h-8 text-coralBrand/45 rotate-6" />
-      <SparkleDoodle className="hidden lg:block absolute top-8 right-6 w-7 h-7 text-mustardPop/35" />
-      <StarDoodle className="hidden lg:block absolute bottom-6 right-5 w-9 h-9 text-mustardPop/25 -rotate-12" />
+    <section id="offer" className="bg-tealAccent text-white py-10 my-4 relative overflow-hidden z-10">
+      {/* Subtle White Corner Doodles */}
+      <svg
+        className="hidden lg:block absolute top-6 left-4 w-12 h-16 text-white/15 -rotate-12 pointer-events-none"
+        viewBox="0 0 56 76"
+        fill="none"
+        aria-hidden="true"
+      >
+        <path d="M28 4L46 24L28 46L10 24L28 4Z" stroke="currentColor" strokeWidth="2.8" />
+        <path d="M28 46C24 54 34 60 26 72" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" />
+      </svg>
+      <svg
+        className="hidden lg:block absolute bottom-6 right-5 w-9 h-9 text-white/15 -rotate-12 pointer-events-none"
+        viewBox="0 0 44 44"
+        fill="none"
+        aria-hidden="true"
+      >
+        <path
+          d="M22 4L26.2 15.8L38 17.2L29 25.4L31.6 37.5L22 31.2L12.4 37.5L15 25.4L6 17.2L17.8 15.8L22 4Z"
+          stroke="currentColor"
+          strokeWidth="2.8"
+        />
+      </svg>
 
       <div className="max-w-6xl mx-auto px-4 sm:px-6 space-y-6 relative z-10">
         {/* Top Coupon Strip */}
