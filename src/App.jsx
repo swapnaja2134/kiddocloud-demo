@@ -1,13 +1,13 @@
 import { useState, useEffect } from "react";
 import { ShieldCheck, Tag, RefreshCw, Truck, Phone, MapPin, CheckCircle2, X, MessageCircle } from "lucide-react";
 import { products as initialProducts, comboItems, WHATSAPP_NUMBER } from "./data/products";
-import { PageDoodleBackground } from "./components/Doodles";
 import Navbar from "./components/Navbar";
 import Banner from "./components/Banner";
 import Categories from "./components/Categories";
 import SuggestedProducts from "./components/SuggestedProducts";
 import OfferSection from "./components/OfferSection";
 import CartDrawer from "./components/CartDrawer";
+import MobileBottomNav from "./components/MobileBottomNav";
 
 const STORAGE_CART_KEY = "kiddocloud_cart_v3";
 const STORAGE_WISH_KEY = "kiddocloud_wishlist_v3";
@@ -48,7 +48,7 @@ export default function App() {
     try {
       localStorage.setItem(STORAGE_CART_KEY, JSON.stringify(cart));
     } catch {
-      // ignore storage errors
+      // ignore
     }
   }, [cart]);
 
@@ -56,7 +56,7 @@ export default function App() {
     try {
       localStorage.setItem(STORAGE_WISH_KEY, JSON.stringify([...wishlist]));
     } catch {
-      // ignore storage errors
+      // ignore
     }
   }, [wishlist]);
 
@@ -128,6 +128,14 @@ export default function App() {
     document.getElementById("suggested")?.scrollIntoView({ behavior: "smooth" });
   };
 
+  const handleResetHome = () => {
+    setActiveCategory("All");
+    setAgeFilter("All");
+    setWishlistOnly(false);
+    setSearchQuery("");
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  };
+
   const handleCouponSubmit = (e) => {
     e.preventDefault();
     const val = contactInput.trim();
@@ -165,10 +173,7 @@ export default function App() {
   const totalCartItems = cart.reduce((acc, item) => acc + item.qty, 0);
 
   return (
-    <div className="min-h-screen w-full overflow-x-hidden bg-creamBg text-inkDark relative selection:bg-coralBrand selection:text-white">
-      {/* Staggered Off-White Watermark Doodles Across Entire Background */}
-      <PageDoodleBackground />
-
+    <div className="min-h-screen w-full overflow-x-hidden bg-creamBg text-inkDark pb-14 md:pb-0 selection:bg-coralBrand selection:text-white">
       <Navbar
         searchQuery={searchQuery}
         setSearchQuery={setSearchQuery}
@@ -187,33 +192,29 @@ export default function App() {
       <Banner />
 
       {/* 2. Categories */}
-      <div className="relative z-10">
-        <Categories activeCategory={activeCategory} onSelectCategory={handleSelectCategory} />
-      </div>
+      <Categories activeCategory={activeCategory} onSelectCategory={handleSelectCategory} />
 
       {/* 3. Suggested Products */}
-      <div className="relative z-10">
-        <SuggestedProducts
-          products={filteredProducts}
-          activeCategory={activeCategory}
-          ageFilter={ageFilter}
-          setAgeFilter={setAgeFilter}
-          sortBy={sortBy}
-          setSortBy={setSortBy}
-          wishlist={wishlist}
-          wishlistOnly={wishlistOnly}
-          onToggleWishlist={toggleWishlist}
-          onAddToCart={(id, sz) => addToCart(id, sz)}
-          onOpenSizeGuide={() => setSizeGuideOpen(true)}
-          onResetFilters={() => {
-            setActiveCategory("All");
-            setAgeFilter("All");
-            setSortBy("featured");
-            setSearchQuery("");
-            setWishlistOnly(false);
-          }}
-        />
-      </div>
+      <SuggestedProducts
+        products={filteredProducts}
+        activeCategory={activeCategory}
+        ageFilter={ageFilter}
+        setAgeFilter={setAgeFilter}
+        sortBy={sortBy}
+        setSortBy={setSortBy}
+        wishlist={wishlist}
+        wishlistOnly={wishlistOnly}
+        onToggleWishlist={toggleWishlist}
+        onAddToCart={(id, sz) => addToCart(id, sz)}
+        onOpenSizeGuide={() => setSizeGuideOpen(true)}
+        onResetFilters={() => {
+          setActiveCategory("All");
+          setAgeFilter("All");
+          setSortBy("featured");
+          setSearchQuery("");
+          setWishlistOnly(false);
+        }}
+      />
 
       {/* 4. Offer Section */}
       <OfferSection
@@ -223,7 +224,7 @@ export default function App() {
       />
 
       {/* 5. Slim Trust Strip */}
-      <section className="max-w-6xl mx-auto px-4 sm:px-6 py-6 relative z-10">
+      <section className="max-w-6xl mx-auto px-4 sm:px-6 py-6">
         <div className="bg-white border border-stone-200 rounded-xl px-5 py-4 grid grid-cols-1 sm:grid-cols-3 gap-4 shadow-sm">
           <div className="flex items-center gap-3">
             <ShieldCheck className="w-6 h-6 text-tealAccent shrink-0" aria-hidden="true" />
@@ -250,7 +251,7 @@ export default function App() {
       </section>
 
       {/* 6. Light Warm Sand Store Footer */}
-      <footer className="bg-sandBand/65 border-t border-amber-200/80 text-stone-700 mt-4 relative z-10">
+      <footer className="bg-sandBand/65 border-t border-amber-200/80 text-stone-700 mt-4">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 py-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-8">
           <div className="lg:col-span-4 space-y-2.5">
             <span className="font-display text-xl font-bold text-inkDark block">
@@ -354,6 +355,19 @@ export default function App() {
         </div>
       </footer>
 
+      {/* Flipkart-Style Sticky Mobile Bottom Navbar */}
+      <MobileBottomNav
+        wishlistCount={wishlist.size}
+        wishlistOnly={wishlistOnly}
+        onToggleWishlist={() => {
+          setWishlistOnly(!wishlistOnly);
+          document.getElementById("suggested")?.scrollIntoView({ behavior: "smooth" });
+        }}
+        cartCount={totalCartItems}
+        onOpenCart={() => setCartOpen(true)}
+        onResetHome={handleResetHome}
+      />
+
       {/* Size Guide Popup Modal */}
       {sizeGuideOpen && (
         <div className="fixed inset-0 z-50 bg-stone-950/50 flex items-center justify-center p-4">
@@ -408,7 +422,7 @@ export default function App() {
         <div
           role="status"
           aria-live="polite"
-          className="fixed bottom-5 right-5 z-50 bg-inkDark border border-mustardPop text-white text-xs font-extrabold px-4 py-3 rounded-xl shadow-lg"
+          className="fixed bottom-16 md:bottom-5 right-4 z-50 bg-inkDark border border-mustardPop text-white text-xs font-extrabold px-4 py-3 rounded-xl shadow-lg"
         >
           {toast}
         </div>

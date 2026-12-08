@@ -26,12 +26,12 @@ export default function Navbar({
 
   return (
     <>
-      <div className="bg-tealAccent text-white text-[11px] sm:text-xs py-1.5 px-3 text-center font-semibold leading-snug">
+      <div className="bg-tealAccent text-white text-[11px] sm:text-xs py-1.5 px-3 text-center font-semibold tracking-wide">
         Pune’s Soft Cotton Kidswear • Cash on Delivery • Free Shipping ₹999+
       </div>
 
       <header
-        className={`sticky top-0 z-40 bg-creamBg/95 backdrop-blur-sm border-b border-stone-200 transition-all duration-200 ${
+        className={`sticky top-0 z-40 bg-white/95 backdrop-blur-sm border-b border-stone-200 transition-all duration-200 ${
           scrolled ? "shadow-sm" : ""
         }`}
       >
@@ -40,11 +40,11 @@ export default function Navbar({
             scrolled ? "h-12" : "h-16"
           }`}
         >
-          {/* Custom Cloud & Kite Logo */}
-          <a href="#" className="flex items-center gap-2 group min-w-0">
+          {/* Logo */}
+          <a href="#" className="flex items-center gap-2.5 group min-w-0">
             <svg
-              width={scrolled ? "28" : "32"}
-              height={scrolled ? "28" : "32"}
+              width={scrolled ? "28" : "34"}
+              height={scrolled ? "28" : "34"}
               viewBox="0 0 40 40"
               fill="none"
               xmlns="http://www.w3.org/2000/svg"
@@ -67,14 +67,14 @@ export default function Navbar({
                 Kiddo<span className="text-coralBrand">Cloud</span>
               </span>
               {!scrolled && (
-                <span className="text-[9px] sm:text-[10px] font-bold text-tealAccent tracking-wide block mt-0.5 truncate">
+                <span className="text-[9px] sm:text-[10px] font-bold text-stone-500 tracking-wide block mt-0.5 truncate">
                   Pune’s soft cotton kidswear
                 </span>
               )}
             </div>
           </a>
 
-          {/* Navigation Links */}
+          {/* Desktop Navigation Links */}
           <nav className="hidden md:flex items-center gap-6 text-xs font-extrabold text-stone-700">
             <a href="#categories" className="hover:text-coralBrand transition">Categories</a>
             <a href="#suggested" className="hover:text-coralBrand transition">Suggested for You</a>
@@ -86,14 +86,14 @@ export default function Navbar({
 
           {/* Actions */}
           <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
-            <div className="hidden lg:flex items-center bg-white border border-stone-300 rounded-lg px-2.5 py-1 w-44 focus-within:border-coralBrand transition">
-              <Search className="w-3.5 h-3.5 text-stone-400 mr-1.5" aria-hidden="true" />
+            <div className="flex items-center bg-stone-50 border border-stone-200 rounded-lg px-2.5 py-1 w-32 sm:w-44 focus-within:border-coralBrand focus-within:bg-white transition">
+              <Search className="w-3.5 h-3.5 text-stone-400 mr-1.5 shrink-0" aria-hidden="true" />
               <input
                 type="text"
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 aria-label="Search outfits"
-                placeholder="Search cotton sets..."
+                placeholder="Search sets..."
                 className="bg-transparent text-xs text-inkDark placeholder-stone-400 focus:outline-none w-full"
               />
             </div>
@@ -104,7 +104,7 @@ export default function Navbar({
               rel="noreferrer"
               title="Order on WhatsApp"
               aria-label="Order on WhatsApp"
-              className="hidden sm:inline-flex items-center gap-1.5 bg-whatsappGreen hover:bg-green-700 text-white px-3 py-1.5 rounded-lg text-xs font-extrabold transition"
+              className="hidden md:inline-flex items-center gap-1.5 bg-whatsappGreen hover:bg-green-700 text-white px-3 py-1.5 rounded-lg text-xs font-extrabold transition"
             >
               <MessageCircle className="w-3.5 h-3.5" aria-hidden="true" />
               <span>WhatsApp</span>
@@ -114,10 +114,10 @@ export default function Navbar({
               onClick={onToggleWishlistFilter}
               title={wishlistOnly ? "Show all products" : "Saved Wishlist"}
               aria-label={wishlistOnly ? "Show all products" : `View saved wishlist (${wishlistCount} items)`}
-              className={`relative p-1.5 rounded-lg border transition ${
+              className={`hidden md:flex relative p-1.5 rounded-lg border transition ${
                 wishlistOnly
                   ? "bg-coralBrand text-white border-coralBrand"
-                  : "bg-white hover:bg-stone-100 border-stone-300 text-inkDark"
+                  : "bg-white hover:bg-stone-100 border-stone-200 text-inkDark"
               }`}
             >
               <Heart className="w-4 h-4" aria-hidden="true" />
@@ -131,7 +131,7 @@ export default function Navbar({
             <button
               onClick={onOpenCart}
               aria-label={`Open shopping bag with ${cartCount} items`}
-              className="flex items-center gap-1.5 bg-inkDark hover:bg-stone-800 text-white px-2.5 sm:px-3 py-1.5 rounded-lg text-xs font-extrabold transition"
+              className="hidden md:flex items-center gap-1.5 bg-inkDark hover:bg-stone-800 text-white px-3 py-1.5 rounded-lg text-xs font-extrabold transition"
             >
               <ShoppingBag className="w-3.5 h-3.5 text-mustardPop" aria-hidden="true" />
               <span>Bag</span>
